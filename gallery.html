@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>গোপন গ্যালারি | Atifaa's Gallery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700;900&display=swap');
+
+        body {
+            background: linear-gradient(-45deg, #0d021a, #2a0845, #641349, #ff007f, #1a002c);
+            background-size: 400% 400%;
+            animation: bgShift 12s ease-in-out infinite alternate;
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+            user-select: none;
+        }
+
+        #bgMusic {
+            position: fixed;
+            top: -9999px;
+            left: -9999px;
+            opacity: 0;
+            pointer-events: none;
+            width: 1px;
+            height: 1px;
+        }
+
+        @keyframes bgShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .falling-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        .falling-item {
+            position: absolute;
+            top: -50px;
+            color: #ff69b4;
+            user-select: none;
+            pointer-events: none;
+            animation: fallAndGlow linear infinite;
+            text-shadow: 0 0 10px #ff007f, 0 0 20px #ff007f, 0 0 30px #ff1493;
+        }
+        @keyframes fallAndGlow {
+            0% {
+                transform: translateY(-10vh) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: 1;
+            }
+            80% {
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(105vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        .glowing-lights {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 12px;
+            background: linear-gradient(90deg, #ff007f, #00ffff, #ff00d4, #ff007f);
+            background-size: 300% 100%;
+            animation: lightGlow 3s linear infinite alternate, borderMove 4s linear infinite;
+            box-shadow: 0 0 25px #ff007f, 0 0 40px #ff007f, 0 0 60px #00ffff;
+            z-index: 999;
+        }
+        @keyframes borderMove {
+            0% {
+                background-position: 0% 0%;
+            }
+            100% {
+                background-position: 100% 0%;
+            }
+        }
+        @keyframes lightGlow {
+            0% {
+                opacity: 0.7;
+                filter: blur(2px);
+            }
+            100% {
+                opacity: 1;
+                filter: blur(5px);
+            }
+        }
+
+        .custom-cursor {
+            position: fixed;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 0, 128, 0.8), transparent 70%);
+            pointer-events: none;
+            z-index: 99999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.15s ease-out, width 0.3s, height 0.3s, opacity 0.3s;
+            mix-blend-mode: screen;
+            box-shadow: 0 0 20px #ff007f;
+            opacity: 0;
+        }
+        .custom-cursor.active {
+            opacity: 1;
+        }
+        .custom-cursor::after {
+            content: '💖';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 16px;
+            animation: pulse 1s infinite alternate;
+        }
+        @keyframes pulse {
+            0% {
+                transform: translate(-50%, -50%) scale(0.9);
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1.25);
+            }
+        }
+        .custom-cursor.hover {
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, rgba(255, 20, 147, 0.9), rgba(0, 255, 255, 0.4) 60%, transparent 70%);
+            box-shadow: 0 0 35px #00ffff;
+        }
+
+        .cursor-trail {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ff69b4;
+            pointer-events: none;
+            z-index: 99998;
+            transform: translate(-50%, -50%);
+            opacity: 0.8;
+            transition: opacity 0.5s;
+            box-shadow: 0 0 15px #ff007f, 0 0 30px #ff1493;
+        }
+
+        .touch-burst {
+            position: fixed;
+            pointer-events: none;
+            z-index: 99997;
+            transform: translate(-50%, -50%);
+            font-size: 20px;
+            animation: touchBurstAnim 0.8s ease-out forwards;
+        }
+        @keyframes touchBurstAnim {
+            0% {
+                transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+                opacity: 1;
+                filter: drop-shadow(0 0 10px #ff007f);
+            }
+            50% {
+                opacity: 0.9;
+                filter: drop-shadow(0 0 20px #00ffff);
+            }
+            100% {
+                transform: translate(-50%, -100px) scale(1.5) rotate(45deg);
+                opacity: 0;
+            }
+        }
+
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(90px);
+            pointer-events: none;
+            z-index: 0;
+            animation: orbFloat 8s ease-in-out infinite alternate;
+        }
+        .orb1 {
+            width: 450px;
+            height: 450px;
+            background: rgba(255, 0, 128, 0.25);
+            top: -150px;
+            left: -150px;
+        }
+        .orb2 {
+            width: 500px;
+            height: 500px;
+            background: rgba(0, 240, 255, 0.2);
+            bottom: -180px;
+            right: -180px;
+            animation-delay: 2s;
+        }
+        .orb3 {
+            width: 350px;
+            height: 350px;
+            background: rgba(180, 0, 255, 0.22);
+            top: 40%;
+            left: 40%;
+            transform: translate(-50%, -50%);
+            animation-delay: 4s;
+        }
+        @keyframes orbFloat {
+            0% {
+                transform: translate(0, 0) scale(1);
+                filter: blur(90px);
+            }
+            100% {
+                transform: translate(40px, 30px) scale(1.2);
+                filter: blur(110px);
+            }
+        }
+
+        .login-container {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 2, 15, 0.88);
+            backdrop-filter: blur(25px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: all 1s cubic-bezier(0.77, 0, 0.175, 1);
+            padding: 15px;
+        }
+        .login-container.hidden {
+            opacity: 0;
+            transform: scale(1.2) translateY(-100%);
+            pointer-events: none;
+        }
+
+        .login-box {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 3rem 2rem;
+            width: 100%;
+            max-width: 420px;
+            border: 2px solid rgba(255, 105, 180, 0.3);
+            box-shadow: 0 0 50px rgba(255, 0, 128, 0.3), inset 0 0 20px rgba(255, 255, 255, 0.1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        .login-box::before {
+            content: '';
+            position: absolute;
+            inset: -50%;
+            background: conic-gradient(from 0deg, transparent 0%, #ff007f 25%, transparent 50%, #00ffff 75%, transparent
+                100%);
+            animation: rotateGlow 8s linear infinite;
+            z-index: -1;
+            opacity: 0.6;
+        }
+        @keyframes rotateGlow {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .login-title {
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, #fff, #ff69b4, #ff007f, #00ffff);
+            background-size: 200% 200%;
+            animation: textGradient 4s linear infinite alternate;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-shadow: 0 0 20px rgba(255, 0, 128, 0.6);
+        }
+        @keyframes textGradient {
+            0% {
+                background-position: 0% 50%;
+            }
+            100% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .login-box p {
+            color: #e0b0df;
+            font-size: 0.95rem;
+            font-weight: 300;
+        }
+        .login-box .hint {
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            color: #00ffff;
+            text-shadow: 0 0 8px #00ffff;
+        }
+
+        .password-form {
+            margin-top: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+        .password-input {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            font-size: 1rem;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            color: #fff;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+        .password-input:focus {
+            outline: none;
+            border-color: #ff007f;
+            box-shadow: 0 0 25px rgba(255, 0, 128, 0.5);
+            background: rgba(0, 0, 0, 0.5);
+        }
+        .password-input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 0.9rem;
+            background: linear-gradient(135deg, #ff007f, #ff69b4, #b400ff);
+            background-size: 200% 200%;
+            border: none;
+            border-radius: 15px;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 25px rgba(255, 0, 128, 0.5);
+            font-family: 'Poppins', sans-serif;
+        }
+        .submit-btn:active {
+            transform: scale(0.97);
+        }
+        .submit-btn.secondary {
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: none;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .error-msg {
+            color: #ff4d6d;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: none;
+            text-shadow: 0 0 10px #ff4d6d;
+            animation: shake 0.5s;
+        }
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            20%,
+            60% {
+                transform: translateX(-10px);
+            }
+            40%,
+            80% {
+                transform: translateX(10px);
+            }
+        }
+
+        .loader {
+            width: 36px;
+            height: 36px;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top-color: #ff007f;
+            border-right-color: #00ffff;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0.5rem auto;
+            display: none;
+        }
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .gallery-container {
+            padding: 80px 16px 40px;
+            max-width: 1250px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+        .gallery-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 1.2rem 1.8rem;
+            border-radius: 20px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        .gallery-title {
+            font-size: 2.6rem;
+            font-family: 'Great Vibes', cursive;
+            background: linear-gradient(135deg, #ff9a9e, #fecfef, #fe99ac, #00ffff);
+            background-size: 200% 200%;
+            animation: textGradient 3s linear infinite alternate;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+            filter: drop-shadow(0 0 10px rgba(255, 0, 128, 0.5));
+        }
+        .logout-btn {
+            padding: 0.6rem 1.5rem;
+            background: rgba(255, 0, 128, 0.15);
+            border: 1px solid rgba(255, 0, 128, 0.4);
+            color: #fff;
+            font-size: 0.9rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 0 15px rgba(255, 0, 128, 0.2);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            opacity: 0;
+            transform: translateY(30px) scale(0.95);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .gallery-grid.loaded {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 15px rgba(255, 0, 128, 0.15);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            aspect-ratio: auto;
+            height: auto;
+            min-height: 200px;
+            background: rgba(0, 0, 0, 0.4);
+        }
+        .gallery-item:hover,
+        .gallery-item:active {
+            transform: scale(1.04) translateY(-6px);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7), 0 0 35px rgba(255, 0, 128, 0.5), 0 0 15px #00ffff;
+            border-color: rgba(255, 105, 180, 0.8);
+            z-index: 20;
+        }
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+            filter: brightness(0.95);
+        }
+        .gallery-item:hover .gallery-img,
+        .gallery-item:active .gallery-img {
+            transform: scale(1.08);
+            filter: brightness(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(15, 2, 25, 0.95), rgba(15, 2, 25, 0.4) 60%, transparent);
+            padding: 1.2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s ease;
+        }
+        .gallery-item:hover .gallery-overlay,
+        .gallery-item:active .gallery-overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .gallery-caption {
+            color: #fff;
+            font-size: 0.95rem;
+            font-weight: 400;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8), 0 0 8px #ff007f;
+        }
+
+        .download-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            z-index: 10;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        .download-btn:active {
+            transform: scale(0.9);
+            background: #ff007f;
+        }
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 0, 10, 0.94);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+            backdrop-filter: blur(20px);
+            padding: 10px;
+        }
+        .modal.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-content {
+            max-width: 95%;
+            max-height: 90vh;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 60px rgba(255, 0, 128, 0.4);
+            transform: scale(0.8);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #08010d;
+            border: 2px solid rgba(255, 0, 128, 0.3);
+        }
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+        .modal-img {
+            display: block;
+            max-width: 100%;
+            max-height: 75vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+        .modal-close,
+        .modal-download {
+            position: absolute;
+            top: 14px;
+            width: 42px;
+            height: 42px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 2100;
+            color: #fff;
+        }
+        .modal-close {
+            right: 14px;
+        }
+        .modal-download {
+            left: 14px;
+        }
+        .modal-close::before,
+        .modal-close::after {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 2px;
+            background: #fff;
+        }
+        .modal-close::before {
+            transform: rotate(45deg);
+        }
+        .modal-close::after {
+            transform: rotate(-45deg);
+        }
+
+        .modal-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.95), transparent);
+            padding: 1.2rem;
+            color: #fff;
+            font-size: 1rem;
+            text-align: center;
+            text-shadow: 0 0 10px #ff007f;
+        }
+        .modal-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+            z-index: 2100;
+            padding: 0 10px;
+        }
+        .modal-arrow {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #fff;
+        }
+
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px;
+            }
+            .gallery-title {
+                font-size: 2rem;
+            }
+            .login-box {
+                padding: 2.2rem 1.4rem;
+            }
+            .login-title {
+                font-size: 1.7rem;
+            }
+            .custom-cursor {
+                display: none;
+            }
+        }
+        @media (max-width: 480px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            .gallery-item {
+                min-height: 130px;
+                border-radius: 14px;
+            }
+            .gallery-overlay {
+                opacity: 1;
+                transform: translateY(0);
+                padding: 0.8rem;
+                background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+            }
+            .gallery-caption {
+                font-size: 0.8rem;
+            }
+            .login-box {
+                padding: 1.8rem 1.2rem;
+                border-radius: 22px;
+            }
+            .login-title {
+                font-size: 1.5rem;
+            }
+            .gallery-title {
+                font-size: 1.6rem;
+            }
+            .gallery-container {
+                padding: 65px 10px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop preload="auto">
+        <source src="atf.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="glowing-lights"></div>
+    <div class="custom-cursor" id="customCursor"></div>
+
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+
+    <div class="falling-container" id="fallingContainer"></div>
+
+    <div class="login-container" id="loginContainer">
+        <div class="login-box">
+            <h1 class="login-title">✨ Atifaa's Gallery ✨</h1>
+            <p>এক্সক্লুসিভ কন্টেন্ট অ্যাক্সেস করতে পাসওয়ার্ড লিখুন</p>
+            <p class="hint">পাসওয়ার্ড: 1234</p>
+            <form class="password-form" id="passwordForm">
+                <input type="password" class="password-input" id="passwordInput" placeholder="পাসওয়ার্ড লিখুন" required />
+                <button type="submit" class="submit-btn">🔓 গ্যালারি আনলক করুন</button>
+                <button type="button" class="submit-btn secondary" onclick="window.location.href='letter.html'">📩 সারপ্রাইজে ফিরে যান</button>
+                <div class="loader" id="loginLoader"></div>
+                <p class="error-msg" id="errorMsg">❌ ভুল পাসওয়ার্ড। অনুগ্রহ করে আবার চেষ্টা করুন।</p>
+            </form>
+        </div>
+    </div>
+
+    <div class="gallery-container">
+        <div class="gallery-header">
+            <h1 class="gallery-title">💖 Atifaa's Special Gallery</h1>
+            <button class="logout-btn" id="logoutBtn">🔒 গ্যালারি লক করুন</button>
+        </div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+
+    <div class="modal" id="imageModal">
+        <div class="modal-content">
+            <img src="" alt="" class="modal-img" id="modalImg" />
+            <div class="modal-close" id="modalClose"></div>
+            <div class="modal-download" id="modalDownload"><i class="fas fa-download"></i></div>
+            <div class="modal-caption" id="modalCaption"></div>
+            <div class="modal-nav">
+                <button class="modal-arrow" id="modalPrevArrow"><i class="fas fa-chevron-left"></i></button>
+                <button class="modal-arrow" id="modalNextArrow"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // PERSISTENT MUSIC
+        // ============================================================
+        const bgMusic = document.getElementById('bgMusic');
+        const savedTime = localStorage.getItem('musicTime');
+        if (savedTime) {
+            bgMusic.currentTime = parseFloat(savedTime);
+        }
+        bgMusic.ontimeupdate = () => {
+            localStorage.setItem('musicTime', bgMusic.currentTime);
+        };
+
+        function startMusic() {
+            bgMusic.play().then(() => {
+                document.removeEventListener('click', startMusic);
+                document.removeEventListener('touchstart', startMusic);
+                document.removeEventListener('keydown', startMusic);
+            }).catch(e => console.log('Waiting for interaction.'));
+        }
+        document.addEventListener('click', startMusic);
+        document.addEventListener('touchstart', startMusic);
+        document.addEventListener('keydown', startMusic);
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                bgMusic.play().catch(() => {});
+            }, 300);
+        });
+        document.addEventListener('click', () => {
+            bgMusic.play().catch(() => {});
+        });
+        document.addEventListener('touchstart', () => {
+            bgMusic.play().catch(() => {});
+        });
+
+        // ============================================================
+        // CURSOR
+        // ============================================================
+        const cursor = document.getElementById('customCursor');
+        let trailElements = [];
+        const maxTrails = 12;
+
+        function updateCursorPosition(x, y) {
+            cursor.style.left = x + 'px';
+            cursor.style.top = y + 'px';
+            cursor.classList.add('active');
+
+            const trail = document.createElement('div');
+            trail.className = 'cursor-trail';
+            trail.style.left = x + 'px';
+            trail.style.top = y + 'px';
+            trail.style.opacity = '0.8';
+            document.body.appendChild(trail);
+            trailElements.push(trail);
+
+            if (trailElements.length > maxTrails) {
+                const old = trailElements.shift();
+                old.style.opacity = '0';
+                setTimeout(() => old.remove(), 400);
+            }
+        }
+
+        document.addEventListener('mousemove', function(e) {
+            updateCursorPosition(e.clientX, e.clientY);
+            const target = e.target;
+            if (target.closest('.gallery-item') || target.closest('button') || target.closest('.submit-btn')) {
+                cursor.classList.add('hover');
+            } else {
+                cursor.classList.remove('hover');
+            }
+        });
+
+        document.addEventListener('touchstart', function(e) {
+            const touch = e.touches[0];
+            updateCursorPosition(touch.clientX, touch.clientY);
+            createTouchBurst(touch.clientX, touch.clientY);
+        });
+
+        document.addEventListener('touchmove', function(e) {
+            const touch = e.touches[0];
+            updateCursorPosition(touch.clientX, touch.clientY);
+        });
+
+        document.addEventListener('touchend', function() {
+            setTimeout(() => {
+                cursor.classList.remove('active');
+            }, 1000);
+        });
+
+        function createTouchBurst(x, y) {
+            const burstItems = ['💖', '✨', '🌸', '💫', '❤️', '🌟'];
+            for (let i = 0; i < 3; i++) {
+                const burst = document.createElement('div');
+                burst.className = 'touch-burst';
+                burst.innerHTML = burstItems[Math.floor(Math.random() * burstItems.length)];
+                burst.style.left = (x + (Math.random() * 40 - 20)) + 'px';
+                burst.style.top = (y + (Math.random() * 40 - 20)) + 'px';
+                burst.style.fontSize = (Math.random() * 15 + 18) + 'px';
+                document.body.appendChild(burst);
+                setTimeout(() => burst.remove(), 800);
+            }
+        }
+
+        // ============================================================
+        // FALLING ITEMS
+        // ============================================================
+        const fallingContainer = document.getElementById('fallingContainer');
+        const items = ['💖', '❤️', '✨', '🌸', '⚡', '💕', '💎', '🌟'];
+
+        for (let i = 0; i < 35; i++) {
+            const item = document.createElement('div');
+            item.className = 'falling-item';
+            item.innerHTML = items[Math.floor(Math.random() * items.length)];
+            item.style.left = Math.random() * 100 + '%';
+            item.style.fontSize = (Math.random() * 16 + 12) + 'px';
+            item.style.animationDuration = (Math.random() * 8 + 6) + 's';
+            item.style.animationDelay = (Math.random() * 8) + 's';
+            fallingContainer.appendChild(item);
+        }
+
+        // ============================================================
+        // GALLERY LOGIC
+        // ============================================================
+        const loginContainer = document.getElementById('loginContainer');
+        const passwordForm = document.getElementById('passwordForm');
+        const passwordInput = document.getElementById('passwordInput');
+        const errorMsg = document.getElementById('errorMsg');
+        const loginLoader = document.getElementById('loginLoader');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const galleryGrid = document.getElementById('galleryGrid');
+
+        const correctPassword = '1234';
+        sessionStorage.removeItem('galleryAuthenticated');
+
+        const galleryData = [
+            { image: "pic1.jpg", caption: "✨ A beautiful smile makes every photo brighter." },
+            { image: "pic2.jpg", caption: "😊 কাজল চোখের মেয়ে" },
+            { image: "pic3.jpg", caption: "🌸 Beauty is effortless when it feels natural." },
+            { image: "pic4.jpg", caption: "👀 Kind eyes always stand out." },
+            { image: "pic5.jpg", caption: "❤️ Somehow, you make every moment feel a little more special." },
+            { image: "pic6.jpg", caption: "💫 That smile has a way of making hearts pause." },
+            { image: "pic7.jpg", caption: "🌼 Calm eyes. Warm smile. Beautiful moment." },
+            { image: "pic8.jpg", caption: "🤍 Simplicity has its own kind of beauty." },
+            { image: "pic9.jpg", caption: "✨ Some faces carry happiness so naturally." },
+            { image: "pic10.jpg", caption: "🌷 A lovely smile never goes out of style." },
+            { image: "pic11.jpg", caption: "🌸 A moment like this deserves to be remembered forever." },
+            { image: "pic12.jpg", caption: "💖 There's something about you that makes ordinary moments beautiful." },
+            { image: "pic13.jpg", caption: "🌺 If beauty had a favorite moment, maybe it would look like this." }
+        ];
+
+        passwordForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            loginLoader.style.display = 'block';
+            setTimeout(function() {
+                if (passwordInput.value === correctPassword) {
+                    sessionStorage.setItem('galleryAuthenticated', 'true');
+                    unlockGallery();
+                } else {
+                    errorMsg.style.display = 'block';
+                    errorMsg.style.animation = 'none';
+                    void errorMsg.offsetWidth;
+                    errorMsg.style.animation = 'shake 0.5s';
+                }
+                loginLoader.style.display = 'none';
+                passwordInput.value = '';
+            }, 800);
+        });
+
+        logoutBtn.addEventListener('click', function() {
+            sessionStorage.removeItem('galleryAuthenticated');
+            loginContainer.classList.remove('hidden');
+            galleryGrid.classList.remove('loaded');
+            galleryGrid.innerHTML = '';
+        });
+
+        function unlockGallery() {
+            loginContainer.classList.add('hidden');
+            if (galleryGrid.children.length === 0) {
+                loadGalleryImages();
+            }
+            setTimeout(function() {
+                galleryGrid.classList.add('loaded');
+            }, 300);
+        }
+
+        function downloadImage(src, caption) {
+            if (!src) return;
+            fetch(src, { method: 'GET', mode: 'cors' })
+                .then(response => response.blob())
+                .then(blob => {
+                    const url = window.URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.download = caption ? `${caption.slice(0, 30)}.jpg` : 'image.jpg';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    window.URL.revokeObjectURL(url);
+                })
+                .catch(err => {
+                    console.error('Download failed:', err);
+                    alert('ছবি ডাউনলোড করতে সমস্যা হয়েছে।');
+                });
+        }
+
+        function loadGalleryImages() {
+            galleryData.forEach(item => {
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'gallery-item';
+                galleryItem.innerHTML = `
+                        <img src="${item.image}" alt="${item.caption}" class="gallery-img">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">${item.caption}</div>
+                        </div>
+                        <div class="download-btn" title="ডাউনলোড করুন"><i class="fas fa-download"></i></div>
+                    `;
+                galleryItem.querySelector('.gallery-img').addEventListener('click', function() {
+                    openImageModal(item.image, item.caption, galleryData.indexOf(item));
+                });
+                galleryItem.querySelector('.download-btn').addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    downloadImage(item.image, item.caption);
+                });
+                galleryGrid.appendChild(galleryItem);
+            });
+        }
+
+        // ============================================================
+        // MODAL
+        // ============================================================
+        const imageModal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImg');
+        const modalClose = document.getElementById('modalClose');
+        const modalCaption = document.getElementById('modalCaption');
+        const modalDownload = document.getElementById('modalDownload');
+        const modalPrevArrow = document.getElementById('modalPrevArrow');
+        const modalNextArrow = document.getElementById('modalNextArrow');
+        let currentModalIndex = 0;
+
+        function openImageModal(src, caption, index) {
+            currentModalIndex = index;
+            modalImg.src = src;
+            modalCaption.textContent = caption;
+            modalDownload.setAttribute('data-src', src);
+            modalDownload.setAttribute('data-caption', caption);
+            imageModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeImageModal() {
+            imageModal.classList.remove('active');
+            document.body.style.overflow = '';
+            setTimeout(() => {
+                modalImg.src = '';
+                modalCaption.textContent = '';
+            }, 400);
+        }
+
+        modalClose.addEventListener('click', closeImageModal);
+        imageModal.addEventListener('click', function(e) {
+            if (e.target === imageModal) {
+                closeImageModal();
+            }
+        });
+
+        modalDownload.addEventListener('click', function() {
+            downloadImage(modalDownload.getAttribute('data-src'), modalDownload.getAttribute('data-caption'));
+        });
+
+        modalPrevArrow.addEventListener('click', function() {
+            if (currentModalIndex > 0) {
+                currentModalIndex--;
+                const item = galleryData[currentModalIndex];
+                openImageModal(item.image, item.caption, currentModalIndex);
+            }
+        });
+
+        modalNextArrow.addEventListener('click', function() {
+            if (currentModalIndex < galleryData.length - 1) {
+                currentModalIndex++;
+                const item = galleryData[currentModalIndex];
+                openImageModal(item.image, item.caption, currentModalIndex);
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && imageModal.classList.contains('active')) {
+                closeImageModal();
+            }
+            if (imageModal.classList.contains('active')) {
+                if (e.key === 'ArrowLeft' && currentModalIndex > 0) {
+                    currentModalIndex--;
+                    const item = galleryData[currentModalIndex];
+                    openImageModal(item.image, item.caption, currentModalIndex);
+                } else if (e.key === 'ArrowRight' && currentModalIndex < galleryData.length - 1) {
+                    currentModalIndex++;
+                    const item = galleryData[currentModalIndex];
+                    openImageModal(item.image, item.caption, currentModalIndex);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
